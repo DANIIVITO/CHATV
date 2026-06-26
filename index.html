@@ -28,13 +28,55 @@
 
       chat.innerHTML += "<p><b>Tú:</b> " + msg + "</p>";
 
-      chat.innerHTML += "<p><b>ChatV:</b> todavía no tengo IA 😅</p>";
+      chat.innerHTML += "<p><b>ChatV:</b> 
 
       document.getElementById("msg").value = "";
 
-    }
+    <script>
 
-  </script>
+async function send() {
+
+  const msg = document.getElementById("msg").value;
+
+  const chat = document.getElementById("chat");
+
+  chat.innerHTML += "<p><b>Tú:</b> " + msg + "</p>";
+
+  document.getElementById("msg").value = "";
+
+  const res = await fetch("https://api.openai.com/v1/chat/completions", {
+
+    method: "POST",
+
+    headers: {
+
+      "Content-Type": "application/json",
+
+      "Authorization": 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
+
+    },
+
+    body: JSON.stringify({
+
+      model: "gpt-4o-mini",
+
+      messages: [{ role: "user", content: msg }]
+
+    })
+
+  });
+
+  const data = await res.json();
+
+  const reply = data.choices[0].message.content;
+
+  chat.innerHTML += "<p><b>ChatV:</b> " + reply + "</p>";
+
+}
+
+</script>
+
+  
 
 </body>
 
