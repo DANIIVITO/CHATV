@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+  <title>ChatV</title>
+
+</head>
+
+<body>
+
+  <h1>ChatV 🤖</h1>
+
+  <div id="chat"></div>
+
+  <input id="msg" placeholder="Escribe..." />
+
+  <button onclick="send()">Enviar</button>
+
+  <script>
+
+    function send() {
+
+      const msg = document.getElementById("msg").value;
+
+      const chat = document.getElementById("chat");
+
+      chat.innerHTML += "<p><b>Tú:</b> " + msg + "</p>";
+
+      chat.innerHTML += "<p><b>ChatV:</b> todavía no tengo IA 😅</p>";
+
+      document.getElementById("msg").value = "";
+
+    }
+
+  </script>
+
+</body>
+
+</html>
